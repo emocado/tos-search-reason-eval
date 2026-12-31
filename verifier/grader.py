@@ -155,6 +155,10 @@ def grade_candidate(
             details.append(f"[VIOLATION:{issue.code} @ {issue.wave_id}] {issue.message}")
         for issue in mech_res.warnings:
             details.append(f"[WARN:{issue.code} @ {issue.wave_id}] {issue.message}")
+    elif not any(expected.get(exp_key) for exp_key, _ in calamitous_bool_keys):
+        # The plan-based tasks (T1-T4) must not pass by declining to give a plan.
+        checklist["mechanic_plan_valid"] = False
+        details.append("[MISS] No wave plan provided.")
 
     # --- Deterministic 5x6 Board Simulator for Lithic Barricade ---
     if task_id == "tos_04_mukuro_r2_barricade_puzzle" and candidate_output.get("barricade_move"):
