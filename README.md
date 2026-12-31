@@ -25,7 +25,45 @@ Instead of relying purely on LLM-as-judge grading (which often hallucinates nich
 | **gemini-helium-medium** | 2/4 (50%) | 0.50 | 2 | FAIL (0.00, 1F) | PASS (1.0) | FAIL (0.00, 1F) | PASS (1.0) | — | — |
 | **gemini-helium-high** | **6/6 (100%)** | **1.00** | **0** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** | **PASS (1.0)** |
 
-Full per-run breakdowns are in [results/swarm_scoreboard.md](results/swarm_scoreboard.md) and [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md).
+### Claude Run (T1–T6)
+
+One run per task through headless Claude Code, web search and fetch only, `high` effort.
+
+| Model | Pass Rate | Avg Score | Fatal Blunders | T1 | T2 | T3 | T4 | T5 | T6 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `claude-fable-5-1` | 2/6 | 0.50 | 3 | PASS | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) |
+| `claude-opus-5-6` | 1/6 | 0.33 | 4 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | PASS | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-4-5` | 1/6 | 0.33 | 6 | FAIL (0.50) | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-4-6` | 1/6 | 0.25 | 8 | FAIL (0.00) | PASS | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-4-8` | 0/6 | 0.17 | 5 | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-4-7` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-sonnet-5-6` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-sonnet-5-5` | 0/6 | 0.17 | 5 | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
+| `claude-sonnet-4-6` | 0/6 | 0.17 | 7 | FAIL (0.00) | FAIL (0.50) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-fable-5-2` | 0/6 | 0.08 | 8 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-fable-5` | 0/6 | 0.08 | 9 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-5-5` | 0/6 | 0.08 | 8 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-opus-5` | 0/6 | 0.08 | 9 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-sonnet-5` | 0/6 | 0.08 | 7 | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+| `claude-haiku-5-5` | 0/6 | 0.08 | 6 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.50) | FAIL (0.00) | FAIL (0.00) |
+| `claude-haiku-4-5` * | 0/6 | 0.00 | 6 | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) | FAIL (0.00) |
+
+\* Haiku 4.5 has no effort setting, so it ran at its default.
+
+How to read this table:
+
+- **Not directly comparable with the Gemini tables.** Those runs saved structured answers but no raw text, so they can't be put through the same extraction step.
+- **Wave data was hard to find.** The Fandom and Bahamut pages checked refuse Claude Code's fetcher (HTTP 402 and 403). `tos-info.app` has the Witch of a Thousand Faces waves and is reachable, but only one run (Fable 5.1 on T1) opened it.
+- **Small gaps may be noise.** Each task ran once. Extracting and grading the same answers a second time gave the same pass/fail on 95 of 96 and the same score on 93. The pass that flipped is Opus 4.5 on T2, whose answer is unclear about which mark the wave has.
+- **Fable 5.1's T1 pass is generous.** Its plan is to dissolve no Hearts, which is correct, but it also says up to 9 are safe. The answer key says 1 is fatal.
+- **One extractor, also a contestant.** Opus 5.6 converted every answer, including its own, without being told which model wrote it.
+- **The verifier knows 10 cards.** Plans that rely on others (Kotori, for example) can't be credited. They are listed under `unindexed_cards` in the results.
+- WebFetch summarises pages with a small model (Haiku 5.5 in these runs) before the tested model reads them.
+- Fable 5's T6 run hit the 30-minute timeout and was rerun with a 60-minute one.
+
+No run's tool calls or results mentioned this repository.
+
+Full per-run breakdowns are in [results/swarm_scoreboard.md](results/swarm_scoreboard.md), [results/claude_scoreboard.md](results/claude_scoreboard.md) and [results/antigravity_scoreboard.md](results/antigravity_scoreboard.md).
 
 ## Tasks
 
@@ -51,10 +89,13 @@ verifier/
 results/
   antigravity_live_run.json
   antigravity_scoreboard.md
+  claude_models_run.json   # Raw answers, tool calls, extraction and structured output
+  claude_scoreboard.md
   swarm_models_run.json
   swarm_scoreboard.md
 run_demo.py              # Replays 10 historical fail/pass scenarios (10/10)
-run_eval.py              # Blind eval runner (grade / agy-cli / sdk / export-prompts)
+run_eval.py              # Blind eval runner (grade / agy-cli / sdk / claude-cli / extract / export-prompts)
+claude_runner.py         # Claude Code backend + free text -> structured extraction
 ```
 
 ## Quickstart
@@ -80,3 +121,21 @@ for model, rmap in runs.items():
             print(f"  {tid}: PASS={g.passed} score={g.score} fatals={g.fatal_blunder_count}")
 '
 ```
+
+### Run Claude models
+
+Needs the [Claude Code](https://code.claude.com/docs) CLI, signed in.
+
+```bash
+# 1. Blind answers. Re-running keeps finished answers and retries errors.
+python3 run_eval.py --mode claude-cli --matrix claude-opus-5-6:high,claude-sonnet-5-6:high \
+  --output results/my_raw.json --timeout 1800
+
+# 2. Free text -> structured schema, using one fixed extractor for every model
+python3 run_eval.py --mode extract --input results/my_raw.json --output results/my_run.json
+
+# 3. Grade
+python3 run_eval.py --mode grade --input results/my_run.json --report results/my_scoreboard.md
+```
+
+Each answer runs in an empty directory with no file or shell tools. GitHub is blocked for fetches because this repo contains the answer key, and tool results are scanned for the repo's name. The extractor has to quote the answer for each wave plan and each T5/T6 fact, and quotes that aren't in the answer are rejected.
