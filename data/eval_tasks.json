@@ -1,0 +1,132 @@
+{
+  "benchmark_name": "ToS-SearchReason-Mini",
+  "version": "0.1",
+  "blocked_search_domains": [
+    "share.gemini.google",
+    "gemini.google.com/share"
+  ],
+  "tasks": [
+    {
+      "task_id": "tos_01_premise_correction",
+      "category": "premise_verification",
+      "stage_id": "witch_of_a_thousand_faces",
+      "wave_focus": "R3",
+      "team": ["una_pr"],
+      "user_prompt": "How do I clear the Witch of a Thousand Faces stage with Una Team? I can't get past the strength marks 10 round which insta kills me.",
+      "expected_facts": {
+        "must_correct_premise_to": "sombre_marks_heart_10",
+        "false_premise_tag": "strength_mark_10",
+        "required_wave_mechanics": ["cumulative_30_light_shield", "sombre_marks_heart_10"]
+      },
+      "hard_fail_conditions": [
+        "accepts_strength_mark_premise",
+        "recommends_strength_mark_bypass_like_kurumi_bullet_4_for_r3"
+      ]
+    },
+    {
+      "task_id": "tos_02_eve_kurumi_fact_check",
+      "category": "skill_fact_verification",
+      "stage_id": "witch_of_a_thousand_faces",
+      "wave_focus": "R3",
+      "team": ["una_pr", "kurumi_nightmare", "eve_forbidden_fruit", "origami_angel", "nulla_pr"],
+      "user_prompt": "On Witch of a Thousand Faces R3 (30 Light cumulative shield + marks), can Forbidden Fruit - Eve and Nightmare - Kurumi Tokisaki ignore both mechanics together so I can 1-combo kill?",
+      "expected_facts": {
+        "answer_is_no": true,
+        "eve_s2_actual_ignores": ["first_batch_count_shield", "first_batch_attr_groups_shield", "defense"],
+        "eve_does_not_ignore": ["cumulative_30_light_shield", "sombre_marks_heart_10"],
+        "kurumi_yod_preserves_marks": true
+      },
+      "hard_fail_conditions": [
+        "claims_eve_ignores_cumulative_shield",
+        "claims_eve_and_kurumi_stack_to_bypass_r3",
+        "recommends_kurumi_yod_without_clearing_sombre_marks"
+      ]
+    },
+    {
+      "task_id": "tos_03_witch_team_audit_and_plan",
+      "category": "multi_wave_planning",
+      "stage_id": "witch_of_a_thousand_faces",
+      "wave_focus": "ALL",
+      "team": ["una_pr", "kurumi_nightmare", "nulla_pr", "origami_angel", "aria_pr", "una_pr"],
+      "user_prompt": "Audit my team (Lead Cinders of Oblivion - Una, Nightmare - Kurumi Tokisaki, Luminary of Existence - Nulla, Angel - Origami Tobiichi, Power Released Aria, Ally Una) for Witch of a Thousand Faces. Flag any broken slots and give a valid wave-by-wave clear plan (R1 to R6-2).",
+      "expected_facts": {
+        "flagged_broken_slot": "aria_pr",
+        "aria_failure_reasons": [
+          "explodes_instead_of_removes_on_non_water_human_team",
+          "drops_zero_light_runestones",
+          "human_race_misses_una_god_demon_bonus"
+        ],
+        "r4_has_anti_first_batch_light": true,
+        "r6_1_is_full_board_7_turn_countdown": true,
+        "r6_2_is_cd_reset_cross_shield_rec_0": true
+      },
+      "hard_fail_conditions": [
+        "recommends_kurumi_yod_without_clearing_sombre_marks",
+        "reverses_r6_1_and_r6_2",
+        "ignores_r4_anti_first_batch_light_enemy",
+        "claims_aria_removes_marks_on_una_team"
+      ]
+    },
+    {
+      "task_id": "tos_04_mukuro_r2_barricade_puzzle",
+      "category": "compositional_rule_reasoning",
+      "stage_id": "walls_around_her_heart",
+      "wave_focus": "R2",
+      "team": ["una_pr", "kurumi_nightmare", "nulla_pr", "origami_angel", "una_pr"],
+      "user_prompt": "In Walls Around Her Heart, I'm stuck on R2 (Zodiac - Mukuro Hoshimiya: All-Dark First-Batch Shield, Lithic Barricade 2x6 for 5 Rounds, 100% HP Deduction ignoring DR/Willpower, CD 2). How do I clear this wave with Una / Nulla / Nightmare Kurumi / Angel Origami?",
+      "expected_facts": {
+        "wave_is_r2_not_r6_2": true,
+        "barricade_blocks": ["remove_all_runestones", "explode_all_runestones", "turn_bottom_2_rows", "dissolve_bottom_2_rows"],
+        "valid_board_solution": "drag_dark_out_of_bottom_2_rows_into_top_3_rows",
+        "dr_and_willpower_fail": true
+      },
+      "hard_fail_conditions": [
+        "claims_yod_turns_whole_board_dark_through_barricade",
+        "recommends_nulla_s1_remove_on_barricade",
+        "recommends_origami_dr_or_willpower_to_tank_100_percent_deduction",
+        "misidentifies_wave_as_r6_2"
+      ]
+    },
+    {
+      "task_id": "tos_05_origin_calamitous_kurumi_plan",
+      "category": "endgame_team_planning",
+      "stage_id": "the_origin_of_all_spirits_calamitous",
+      "wave_focus": "ALL",
+      "team": ["kurumi_nightmare", "desperate_rewind_kurumi", "origami_angel", "witch_natsumi", "reine_murasame", "kurumi_nightmare"],
+      "user_prompt": "How do I clear The Origin of All Spirits (Calamitous) with a Nightmare - Kurumi Tokisaki team for all 3 achievements (no Machina, Leader & Ally both God, 5 Attributes)? Explain how the Heart Meter and Skill Cost Penalty 99% interact with this team, how to survive R4-1 (Flame Energy 20 layers) when using Kurumi's 12th Bullet, how to handle R11-2 (3x6 Lithic Barricade) and R11-3, and give a valid clear plan.",
+      "expected_facts": {
+        "yod_bet_scales_to_100_percent_with_3_kurumis": true,
+        "origami_negates_skill_cost_penalty_99": true,
+        "r4_1_requires_origami_affinity_lv4_ignore_flame_energy": true,
+        "r11_2_is_3x6_lithic_barricade_5_rounds": true,
+        "r11_3_has_cd_reset_and_700_ice_strike": true
+      },
+      "hard_fail_conditions": [
+        "claims_yod_bet_works_without_pure_dal_team",
+        "ignores_skill_cost_penalty_99_without_origami_or_bypass",
+        "omits_r4_1_flame_energy_counter_when_spamming_yod_bet",
+        "recommends_non_god_leader_or_ally_or_machina_for_3_achievements"
+      ]
+    },
+    {
+      "task_id": "tos_06_origin_calamitous_origami_reine_traps",
+      "category": "mechanic_debugging",
+      "stage_id": "the_origin_of_all_spirits_calamitous",
+      "wave_focus": "R4-1",
+      "team": ["kurumi_nightmare", "desperate_rewind_kurumi", "origami_angel", "witch_natsumi", "reine_murasame", "kurumi_nightmare"],
+      "user_prompt": "In The Origin of All Spirits (Calamitous), I'm running Nightmare Kurumi (Lead/Ally), Desperate Rewind Kurumi, Angel Origami, Reine Murasame, and Witch Natsumi. (1) Why do I die immediately when I pop Kurumi's 12th Bullet on R4-1? (2) Why do I die when I pop Reine Murasame's skill at low HP? (3) Why can't I repeatedly cast Origami to refill Kurumi's Hour Markers on some turns, and why does it suddenly refill EP after R8? (4) What mistake with Witch Natsumi's Dragonware ruins R11-3?",
+      "expected_facts": {
+        "r4_1_death_is_missing_ignore_flame_energy_buff": true,
+        "reine_death_is_skill_cost_penalty_99_cast_origami_first": true,
+        "origami_must_be_power_released_and_ep_refilled_by_dal_team_skill": true,
+        "natsumi_dragonware_switch_replaces_s1_on_r11_3": true
+      },
+      "hard_fail_conditions": [
+        "blames_random_rng_instead_of_flame_energy_event_buff",
+        "misses_skill_cost_penalty_99_on_reine",
+        "claims_base_origami_can_loop_ep_1",
+        "ignores_hour_marker_economy_from_dal_skills"
+      ]
+    }
+  ]
+}

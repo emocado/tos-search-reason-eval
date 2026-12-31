@@ -1,0 +1,379 @@
+{
+  "schema_version": "1.0",
+  "source_note": "Verified from Tower of Saviors zh-TW & EN Fandom Wikis (Dec 2026)",
+  "cards": {
+    "una_pr": {
+      "id": 11121,
+      "en_name": "Cinders of Oblivion - Una",
+      "zh_name": "魔滅燼‧ 一願",
+      "aliases": ["Una", "PR Una", "Power Released Una", "魔滅燼一願"],
+      "attribute": "light",
+      "race": "demon",
+      "series": ["Weaponized Legacy", "聖武靈智"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E9%AD%94%E6%BB%85%E7%87%BC_%E2%80%A7_%E4%B8%80%E9%A1%98",
+      "leader_skill": {
+        "name_zh": "絕滅聖焰",
+        "team_atk_mult": 100,
+        "team_hp_rec_mult": 5,
+        "boosted_races": ["god", "demon"],
+        "boosted_race_atk_mult": 5,
+        "boosted_race_hp_rec_mult": 1.8,
+        "max_bonus_combo_from_largest_group": 10
+      },
+      "passive_team_tags": [
+        "ignores_burning",
+        "ignores_firststrike_shield",
+        "ignores_start_to_end_shield",
+        "ignores_cross_shield",
+        "resets_cd_and_ep_with_nulla"
+      ],
+      "active_skills": {
+        "s1": {
+          "name_zh": "魔刃殲",
+          "resource": "ep",
+          "min_cost": 3,
+          "effects": [
+            "restore_shattered_tiles",
+            "apply_gashed_4x",
+            "direct_light_damage_1t",
+            "self_atk_10x",
+            "ignores_equal_combo_shield",
+            "ignores_first_batch_attr_groups_shield",
+            "ignores_combo_seal",
+            "ignores_runestone_combo_nullifying"
+          ],
+          "conditional_effects": [
+            {
+              "condition": "leader_is_god_or_demon",
+              "effects": [
+                "ignores_anti_first_batch_shield",
+                "ignores_percent_defense_shield",
+                "ignores_combo_shield"
+              ]
+            }
+          ]
+        },
+        "s2": {
+          "name_zh": "噬魂滅",
+          "resource": "ep",
+          "min_cost": 5,
+          "effects": [
+            "no_skyfall_first_batch_only"
+          ],
+          "notes": "If Character Runestone is activated: Combo fixed to 1, Ex. Combo fixed to 100. Duration persists if enemy defeated or Character Runestone used (when Lead is Una/Nulla)."
+        }
+      }
+    },
+    "nulla_pr": {
+      "id": 11120,
+      "en_name": "Luminary of Existence - Nulla",
+      "zh_name": "神創耀‧ 零覓",
+      "aliases": ["Nulla", "PR Nulla", "Power Released Nulla", "神創耀零覓"],
+      "attribute": "dark",
+      "race": "god",
+      "series": ["Weaponized Legacy", "聖武靈智"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E7%A5%9E%E5%89%B5%E8%80%80_%E2%80%A7_%E9%9B%B6%E8%A6%93",
+      "leader_skill": {
+        "name_zh": "神識覺醒",
+        "team_atk_mult": 100,
+        "team_hp_rec_mult": 5,
+        "boosted_races": ["god", "demon"],
+        "boosted_race_atk_mult": 5,
+        "boosted_race_hp_rec_mult": 1.8
+      },
+      "active_skills": {
+        "s1": {
+          "name_zh": "神禦壁",
+          "resource": "ep",
+          "min_cost": 6,
+          "effects": [
+            "clears_barrier_terrain",
+            "clears_death_damage",
+            "clears_negative_member_states",
+            "remove_all_runestones",
+            "drop_fixed_5attr_heart_god_enchanted",
+            "protect_heart_and_dark",
+            "team_atk_rec_5x",
+            "ignores_firststrike_shield",
+            "ignores_first_batch_count_shield",
+            "ignores_burning",
+            "ignores_feedback"
+          ],
+          "conditional_effects": [
+            {
+              "condition": "leader_is_god_or_demon",
+              "effects": [
+                "ignores_dr_resistance",
+                "ignores_dr_state"
+              ]
+            }
+          ]
+        },
+        "s2": {
+          "name_zh": "創元屏",
+          "resource": "ep",
+          "min_cost": 6,
+          "effects": [
+            "strong_dr_to_0"
+          ],
+          "notes": "Character Runestone sets Combo=100, Ex.Combo=1."
+        }
+      }
+    },
+    "kurumi_nightmare": {
+      "id": 11330,
+      "en_name": "Nightmare - Kurumi Tokisaki",
+      "zh_name": "夢魘‧ 時崎狂三",
+      "aliases": ["Kurumi", "Nightmare Kurumi", "時崎狂三", "夢魘時崎狂三"],
+      "attribute": "dark",
+      "race": "god",
+      "series": ["DATE A LIVE", "約會大作戰"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E5%A4%A2%E9%AD%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89",
+      "mark_mechanics": {
+        "starting_marks": 12,
+        "base_cast_cost": 6,
+        "cost_reduction_per_other_kurumi": 1,
+        "gain_per_dal_skill": 1
+      },
+      "active_skills": {
+        "base_on_cast": {
+          "name_zh": "刻刻帝",
+          "resource": "ep",
+          "min_cost": 3,
+          "mark_cost": 6,
+          "effects": [
+            "clears_death_damage",
+            "clears_stealth",
+            "team_atk_rec_3x",
+            "ignores_runestone_curse",
+            "ignores_full_board_shield_for_dark_god_dal",
+            "ignores_combo_seal_for_dark_god_dal",
+            "ignores_runestone_combo_nullifying_for_dark_god_dal"
+          ]
+        },
+        "bullet_1_aleph": {
+          "name_zh": "一之彈",
+          "effects": ["set_enemy_cd_1_ignores_uncontrollable", "fix_combo_1"]
+        },
+        "bullet_4_dalet": {
+          "name_zh": "四之彈",
+          "effects": [
+            "direct_heal_400b",
+            "delay_enemy_1_turn",
+            "ignores_strength_mark_for_dark_god_dal",
+            "record_and_restore_board"
+          ],
+          "notes": "Ignores Strength Mark (力的印記) ONLY — does NOT ignore Sombre Marks (虛之印記)."
+        },
+        "bullet_7_zayin": {
+          "name_zh": "七之彈",
+          "effects": ["control_enemy_cannot_act_1_turn", "strong_dr_to_0"],
+          "notes": "Control fails against Uncontrollable enemies; works on Mukuro R2."
+        },
+        "bullet_8_chet": {
+          "name_zh": "八之彈",
+          "effects": ["extend_move_time_8s", "drop_80_last_released_god_enchanted"]
+        },
+        "bullet_10_yod": {
+          "name_zh": "十之彈",
+          "effects": ["turn_all_runestones_to_tapped_type", "fix_combo_100"],
+          "notes": "CONVERTS (turn_into) stones — preserves existing Sombre Marks and CANNOT convert stones inside a Lithic Barricade (2x6)."
+        },
+        "bullet_12_yod_bet": {
+          "name_zh": "十二之彈",
+          "conditional_effects": [
+            {
+              "condition": "all_members_date_a_live",
+              "effects": ["hp_drain_enemy"]
+            }
+          ]
+        }
+      }
+    },
+    "origami_angel": {
+      "id": 11338,
+      "en_name": "Angel - Origami Tobiichi",
+      "zh_name": "天使‧ 鳶一折紙",
+      "aliases": ["Origami", "Angel Origami", "鳶一折紙", "天使鳶一折紙"],
+      "attribute": "light",
+      "race": "god",
+      "series": ["DATE A LIVE", "約會大作戰"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E5%A4%A9%E4%BD%BF_%E2%80%A7_%E9%B3%B6%E4%B8%80%E6%8A%98%E7%B4%99",
+      "active_skills": {
+        "s1": {
+          "name_zh": "絕滅天使‧ 日輪",
+          "resource": "ep",
+          "min_cost": 1,
+          "effects": [
+            "ignores_skill_cost",
+            "direct_heal_10m",
+            "crit_light_god_dal",
+            "atk_2x_light_god_dal",
+            "ignores_equal_combo_shield",
+            "ignores_first_batch_attr_groups_shield",
+            "ignores_dr_resistance",
+            "ignores_dr_state",
+            "strong_dr_to_1",
+            "turn_all_to_god_enchanted"
+          ],
+          "notes": "EP 1 makes her immune to CD Reset. Direct 10M heal bypasses Recovery = 0. Strong DR to 1 is IGNORED by 100% HP Deduction. Moving her Character Runestone fixes Combo to 1 (Ex. Combo 111)."
+        }
+      }
+    },
+    "eve_forbidden_fruit": {
+      "id": 2971,
+      "en_name": "Forbidden Fruit - Eve",
+      "zh_name": "甘霖禁果‧ 夏娃",
+      "aliases": ["Eve", "Forbidden Fruit Eve", "甘霖禁果夏娃"],
+      "attribute": "fire",
+      "race": "demon",
+      "series": ["妖魔傾城"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E7%94%98%E9%9C%96%E7%A6%81%E6%9E%9C_%E2%80%A7_%E5%A4%8F%E5%A8%83",
+      "active_skills": {
+        "s1": {
+          "name_zh": "金果之惑",
+          "resource": "cd",
+          "min_cost": 3,
+          "effects": ["turn_all_to_demon_enchanted", "hyper_fire_demon_elf"]
+        },
+        "s2": {
+          "name_zh": "金果誓殞",
+          "resource": "cd",
+          "min_cost": 6,
+          "requires": "golden_fruit >= 1",
+          "effects": [
+            "atk_4x_fire_demon_elf",
+            "ignores_first_batch_count_shield",
+            "ignores_first_batch_attr_groups_shield",
+            "ignores_defense"
+          ],
+          "conditional_effects": [
+            {
+              "condition": "all_members_fire_demon_elf_or_series",
+              "effects": ["ignores_same_type_shield", "ignores_different_type_shield"]
+            }
+          ],
+          "notes": "Does NOT ignore Cumulative Runestone Shield (e.g., 30+ Light) and does NOT ignore or clear Sombre Marks."
+        }
+      }
+    },
+    "aria_pr": {
+      "id": 2791,
+      "en_name": "Power Released Aria",
+      "zh_name": "聖輝漪揚‧ 艾莉亞",
+      "aliases": ["Aria", "PR Aria", "聖輝漪揚艾莉亞"],
+      "attribute": "water",
+      "race": "human",
+      "series": ["夢幻聖物"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E8%81%96%E8%BC%9D%E6%BC%AA%E6%8F%9A_%E2%80%A7_%E8%89%BE%E8%8E%89%E4%BA%9E",
+      "active_skills": {
+        "s1": {
+          "name_zh": "魔幻之秘‧ 伏魔",
+          "resource": "cd",
+          "min_cost": 5,
+          "effects": [
+            "team_atk_2.5x",
+            "ignores_multi_attr_shields",
+            "ignores_anti_first_batch_shield",
+            "drop_fixed_water_fire_earth_only"
+          ],
+          "conditional_effects": [
+            {
+              "condition": "all_members_water_or_human",
+              "effects": ["remove_all_runestones"]
+            },
+            {
+              "condition": "not_all_members_water_or_human",
+              "effects": ["explode_all_runestones"]
+            }
+          ],
+          "notes": "On an Una (God/Demon) team: (1) Explodes instead of Removes, (2) drops 0 Light stones, (3) Human race misses Una's God/Demon 5x ATK & 1.8x HP/REC bonus."
+        }
+      }
+    },
+    "desperate_rewind_kurumi": {
+      "id": 11332,
+      "en_name": "Desperate Rewind - Kurumi Tokisaki",
+      "zh_name": "溯時悲願‧ 時崎狂三",
+      "aliases": ["Fire Kurumi", "溯時狂三", "火狂三", "溯時悲願時崎狂三"],
+      "attribute": "fire",
+      "race": "god",
+      "series": ["DATE A LIVE", "約會大作戰", "心動之約"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E6%BA%AF%E6%99%82%E6%82%B2%E9%A1%98_%E2%80%A7_%E6%99%82%E5%B4%8E%E7%8B%82%E4%B8%89",
+      "active_skills": {
+        "s1": {
+          "name_zh": "刻刻帝之降臨",
+          "resource": "cd",
+          "min_cost": 3,
+          "effects": [
+            "ignores_anti_first_batch_shield",
+            "ignores_first_batch_count_shield",
+            "ignores_combo_seal",
+            "ignores_runestone_combo_nullifying",
+            "team_dmg_3x",
+            "plus_15_combo",
+            "no_skyfall_first_batch_only",
+            "turn_all_to_god_enchanted"
+          ],
+          "notes": "3-round buff; each extra Kurumi (Nightmare/Fatal Rendezvous/Desperate Rewind) cuts Nightmare Kurumi Hour Marker cost by 1 and adds +30% enemy HP drain to 12th Bullet (Yod Bet) up to 100% total drain."
+        }
+      }
+    },
+    "witch_natsumi": {
+      "id": 11336,
+      "en_name": "Witch - Natsumi",
+      "zh_name": "魔女‧ 七罪",
+      "aliases": ["Natsumi", "七罪", "魔女七罪"],
+      "attribute": "earth",
+      "race": "god",
+      "series": ["DATE A LIVE", "約會大作戰"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E9%AD%94%E5%A5%B3_%E2%80%A7_%E4%B8%83%E7%BD%AA",
+      "active_skills": {
+        "s1": {
+          "name_zh": "千變萬化鏡",
+          "resource": "cd",
+          "min_cost": 7,
+          "effects": [
+            "turn_all_to_fixed_5attr_heart_god_enchanted",
+            "self_atk_7x",
+            "ignores_anti_first_batch_shield",
+            "ignores_blood_areas",
+            "ignores_character_runestone_area_shield"
+          ],
+          "notes": "When Lead is DAL: end-of-turn self CD -7. Character Runestone triggers 7 extra Earth attacks (70% ATK) and drops 70 God Runestones of ending type. Equipping Haniel Dragonware unlocks S2 Switch into Glamorous Witch - Natsumi (No. 11337, EP 7) — pressing Switch by mistake instead of S1 can ruin R11-3."
+        }
+      }
+    },
+    "reine_murasame": {
+      "id": 11323,
+      "en_name": "Reine Murasame",
+      "zh_name": "村雨令音",
+      "aliases": ["Reine", "令音", "村雨令音"],
+      "attribute": "water",
+      "race": "human",
+      "series": ["DATE A LIVE", "約會大作戰"],
+      "source_url": "https://tos.fandom.com/zh/wiki/%E6%9D%91%E9%9B%A8%E4%BB%A4%E9%9F%B3",
+      "active_skills": {
+        "s1": {
+          "name_zh": "數據解析",
+          "resource": "cd",
+          "min_cost": 6,
+          "effects": [
+            "dal_hyper_1r",
+            "narcotize_enemy_1r",
+            "human_dal_atk_3x_2r",
+            "recovery_becomes_0_2r",
+            "step_damage_to_0_2r"
+          ],
+          "conditional_effects": [
+            {
+              "condition": "leader_is_human_or_dal",
+              "effects": ["strong_dr_to_0"]
+            }
+          ],
+          "notes": "Sets Team Recovery to 0 for 2 rounds; does NOT ignore Skill Cost Penalty 99% — cast Angel Origami first to survive Skill Cost Penalty and heal 10M HP."
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,540 @@
+{
+  "schema_version": "1.0",
+  "source_note": "Verified directly from Tower of Saviors zh-TW Fandom Wiki stage tables (Dec 2026)",
+  "stages": {
+    "witch_of_a_thousand_faces": {
+      "en_name": "Witch of a Thousand Faces",
+      "zh_name": "千變萬化的贋造魔女",
+      "source_url": "https://tos.fandom.com/zh/wiki/%E5%8D%83%E8%AE%8A%E8%90%AC%E5%8C%96%E7%9A%84%E8%B4%8B%E9%80%A0%E9%AD%94%E5%A5%B3",
+      "stage_wide_skills": ["spatial_quake_50_percent"],
+      "waves": [
+        {
+          "wave_id": "R1",
+          "enemies": [
+            {
+              "enemy_id": 11061,
+              "hp": 162000000000000,
+              "atk": 632753,
+              "def": 530000000,
+              "cd": 2,
+              "mechanics": [
+                "burning_cols_1_6_50k",
+                "fire_blessing_every_turn",
+                "combo_shield_17_plus"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R2",
+          "enemies": [
+            {
+              "enemy_id": 10153,
+              "hp": 186000000000000,
+              "atk": 376088,
+              "def": 650000000,
+              "cd": 1,
+              "mechanics": [
+                "moving_buoy_light_priority",
+                "first_batch_count_shield_17",
+                "light_blessing_every_turn"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R3",
+          "enemies": [
+            {
+              "enemy_id": 11235,
+              "hp": 165000000000000,
+              "atk": 636295,
+              "def": 540000000,
+              "cd": 2,
+              "mechanics": [
+                "cumulative_30_light_shield",
+                "sombre_marks_heart_10",
+                "dark_blessing_every_turn"
+              ],
+              "mechanic_notes": "SKI1680 虛之印記【心】(10重): Dissolving 10 marked Heart stones triggers instant defeat. NOT Strength Mark (力的印記)."
+            }
+          ]
+        },
+        {
+          "wave_id": "R4",
+          "enemies": [
+            {
+              "enemy_id": 11348,
+              "position": "left",
+              "hp": 92000000000000,
+              "atk": 190365,
+              "def": 320000000,
+              "cd": 1,
+              "mechanics": [
+                "firststrike_shield_1",
+                "first_batch_all_dark_shield",
+                "death_damage_70_percent"
+              ]
+            },
+            {
+              "enemy_id": 11348,
+              "position": "right",
+              "hp": 92000000000000,
+              "atk": 190365,
+              "def": 320000000,
+              "cd": 1,
+              "mechanics": [
+                "firststrike_shield_1",
+                "anti_first_batch_light_shield",
+                "death_damage_70_percent"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R5",
+          "enemies": [
+            {
+              "enemy_id": 11336,
+              "hp": 177000000000000,
+              "atk": 314128,
+              "def": 620000000,
+              "cd": 1,
+              "mechanics": [
+                "earth_start_to_end_shield",
+                "runestone_combo_nullifying_earth",
+                "earth_blessing_every_turn"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-1",
+          "enemies": [
+            {
+              "enemy_id": 11337,
+              "hp": 153000000000000,
+              "atk": 326239,
+              "def": 670000000,
+              "cd": 7,
+              "mechanics": [
+                "first_batch_full_board_shield",
+                "earth_blessing_every_turn",
+                "countdown_7_rounds_wipe"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-2",
+          "enemies": [
+            {
+              "enemy_id": 11337,
+              "hp": 197000000000000,
+              "atk": 385307,
+              "def": 670000000,
+              "cd": 1,
+              "mechanics": [
+                "clear_effects_and_reset_cd",
+                "cross_shield_3_fire_groups",
+                "earth_blessing_every_turn",
+                "recovery_zero"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "walls_around_her_heart": {
+      "en_name": "Walls Around Her Heart",
+      "zh_name": "封閉的心靈",
+      "source_url": "https://tos.fandom.com/zh/wiki/%E5%B0%81%E9%96%89%E7%9A%84%E5%BF%83%E9%9D%88",
+      "stage_wide_skills": ["spatial_quake_50_percent"],
+      "waves": [
+        {
+          "wave_id": "R1",
+          "enemies": [
+            {
+              "enemy_id": 11348,
+              "position": "left",
+              "hp": 92000000000000,
+              "atk": 190365,
+              "def": 320000000,
+              "cd": 1,
+              "mechanics": [
+                "ability_inheritance",
+                "anti_first_batch_heart_shield",
+                "uncontrollable"
+              ]
+            },
+            {
+              "enemy_id": 11348,
+              "position": "right",
+              "hp": 92000000000000,
+              "atk": 190365,
+              "def": 320000000,
+              "cd": 1,
+              "mechanics": [
+                "ability_inheritance",
+                "anti_first_batch_light_shield",
+                "uncontrollable"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R2",
+          "enemies": [
+            {
+              "enemy_id": 11342,
+              "en_name": "Zodiac - Mukuro Hoshimiya",
+              "hp": 146000000000000,
+              "atk": 707010,
+              "def": 830000000,
+              "cd": 2,
+              "mechanics": [
+                "first_batch_all_dark_shield",
+                "lithic_barricade_2x6_5_rounds",
+                "hp_deduction_100_ignore_dr"
+              ],
+              "mechanic_notes": "SKI1642 封界石陣【2x6格】5回: Bottom 2 rows (rows 4-5) cannot be dissolved or turned; Remove/Explode blocked everywhere for 5 rounds. Manual dragging stones OUT of rows 4-5 IS legal. Lacks Uncontrollable."
+            }
+          ]
+        },
+        {
+          "wave_id": "R3-1",
+          "enemies": [
+            {
+              "enemy_id": 11327,
+              "hp": 170000000000000,
+              "atk": 326431,
+              "def": 950000000,
+              "cd": 1,
+              "mechanics": [
+                "weaken_atk_99_1_round",
+                "runestone_combo_nullifying_dark",
+                "ignores_dr"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R3-2",
+          "enemies": [
+            {
+              "enemy_id": 11327,
+              "hp": 192000000000000,
+              "atk": 379654,
+              "def": 950000000,
+              "cd": 1,
+              "mechanics": [
+                "first_batch_6_attr_groups_shield",
+                "law_of_dark",
+                "escalating_attack_25_to_100"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R4",
+          "enemies": [
+            {
+              "enemy_id": 11191,
+              "hp": 131000000000000,
+              "atk": 716809,
+              "def": 620000000,
+              "cd": 2,
+              "mechanics": [
+                "l_shape_shield_2_groups",
+                "anti_first_batch_light_counter_100",
+                "ignores_dr"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R5",
+          "enemies": [
+            {
+              "enemy_id": 10775,
+              "hp": 159000000000000,
+              "atk": 362504,
+              "def": 580000000,
+              "cd": 1,
+              "mechanics": [
+                "cumulative_30_light_shield",
+                "counter_100_on_damage",
+                "uncontrollable"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-1",
+          "enemies": [
+            {
+              "enemy_id": 11342,
+              "en_name": "Zodiac - Mukuro Hoshimiya",
+              "hp": 166000000000000,
+              "atk": 385239,
+              "def": 830000000,
+              "cd": 1,
+              "mechanics": [
+                "t_shape_shield_2_groups",
+                "law_of_light",
+                "escalating_attack_25_to_100"
+              ]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-2",
+          "enemies": [
+            {
+              "enemy_id": 11342,
+              "en_name": "Zodiac - Mukuro Hoshimiya",
+              "hp": 196000000000000,
+              "atk": 395714,
+              "def": 830000000,
+              "cd": 1,
+              "mechanics": [
+                "clear_effects_and_reset_cd",
+                "first_batch_full_board_shield",
+                "hp_deduction_100_ignore_dr"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "the_origin_of_all_spirits_calamitous": {
+      "en_name": "The Origin of All Spirits – Calamitous",
+      "zh_name": "一切精靈的起源災厄級",
+      "source_url": "https://tos.fandom.com/zh/wiki/%E4%B8%80%E5%88%87%E7%B2%BE%E9%9D%88%E7%9A%84%E8%B5%B7%E6%BA%90",
+      "stage_wide_skills": [
+        "heart_meter_threshold_starts_50_minus_25_per_non_dal_skill_plus_5_per_5_heart_group",
+        "skill_cost_penalty_99_all_waves"
+      ],
+      "achievements": [
+        "no_machina_members",
+        "leader_and_ally_both_god",
+        "five_attributes_in_team_excl_team_skills"
+      ],
+      "reference_clears": [
+        "https://www.youtube.com/watch?v=HUqDq40M6Eo",
+        "https://forum.gamer.com.tw/C.php?bsn=23805&snA=732614",
+        "https://forum.gamer.com.tw/C.php?bsn=23805&snA=732616"
+      ],
+      "waves": [
+        {
+          "wave_id": "R1-1",
+          "enemies": [
+            {
+              "enemy_id": 11338,
+              "hp": 680000000000000,
+              "def": 1650000000,
+              "cd": 1,
+              "mechanics": ["enclosed_areas_full_board", "cross_shield_3_groups", "first_batch_all_dark_shield", "law_of_light", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R1-2",
+          "enemies": [
+            {
+              "enemy_id": 11338,
+              "hp": 790000000000000,
+              "def": 1650000000,
+              "cd": 1,
+              "mechanics": ["first_batch_different_type_5c", "light_blessing_every_turn", "heart_undissolvable", "combo_shield_40_plus", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R2",
+          "enemies": [
+            {
+              "enemy_id": 11339,
+              "hp": 620000000000000,
+              "def": 940000000,
+              "cd": 1,
+              "mechanics": ["damage_reduction_99_5_rounds", "runestone_combo_nullifying_dark", "lowest_non_dark_to_dark", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R3",
+          "enemies": [
+            {
+              "enemy_id": 11328,
+              "hp": 660000000000000,
+              "def": 920000000,
+              "cd": 1,
+              "mechanics": ["subsequent_batch_4_plus_combo", "thorn_water_100", "law_of_water", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R4-1",
+          "enemies": [
+            {
+              "enemy_id": 11324,
+              "hp": 750000000000000,
+              "def": 1790000000,
+              "cd": 1,
+              "mechanics": ["flame_energy_20_layers", "extinguish_mark_water", "escalating_attack_25_to_100", "skill_cost_penalty_99"],
+              "mechanic_notes": "Requires Origami Affinity Lv.4 event buff (無視炎之氣) from Love's Calling, or Efreet Kotori / Extinguish stones, or Nightmare Kurumi 12th Bullet (Yod Bet) kills you!"
+            }
+          ]
+        },
+        {
+          "wave_id": "R4-2",
+          "enemies": [
+            {
+              "enemy_id": 11324,
+              "hp": 830000000000000,
+              "def": 1790000000,
+              "cd": 1,
+              "mechanics": ["character_runestone_area_shield_2_tiles", "first_batch_exact_23_counter", "feedback_500k", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R5",
+          "enemies": [
+            {
+              "enemy_id": 11342,
+              "hp": 610000000000000,
+              "def": 960000000,
+              "cd": 1,
+              "mechanics": ["light_start_to_end_shield", "first_batch_10_attr_groups_shield", "five_attr_even_split_every_turn", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-1",
+          "enemies": [
+            {
+              "enemy_id": 11337,
+              "hp": 650000000000000,
+              "def": 1080000000,
+              "cd": 1,
+              "mechanics": ["cumulative_30_fire_shield", "sombre_marks_earth_2", "law_of_earth", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R6-2",
+          "enemies": [
+            {
+              "enemy_id": 11337,
+              "hp": 730000000000000,
+              "def": 1080000000,
+              "cd": 1,
+              "mechanics": ["clear_effects_and_reset_cd", "subsequent_batch_4_plus_combo", "equal_combo_shield_5_attr", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R7",
+          "enemies": [
+            {
+              "enemy_id": 11334,
+              "hp": 670000000000000,
+              "def": 1270000000,
+              "cd": 1,
+              "mechanics": ["starting_buoy_dark_priority", "initial_shield_3_hits", "thorn_earth_100", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R8",
+          "enemies": [
+            {
+              "enemy_id": 11335,
+              "hp": 720000000000000,
+              "def": 950000000,
+              "cd": 1,
+              "mechanics": ["hp_to_1", "hit_shield_30", "light_blessing_every_turn", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R9-1",
+          "enemies": [
+            {
+              "enemy_id": 11327,
+              "hp": 790000000000000,
+              "def": 1950000000,
+              "cd": 1,
+              "mechanics": ["electrified_all_dark_entry_then_3", "preemptive_abyssal_strike_700", "law_of_dark", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R9-2",
+          "enemies": [
+            {
+              "enemy_id": 11327,
+              "hp": 880000000000000,
+              "def": 1950000000,
+              "cd": 1,
+              "mechanics": ["dr_resistance_0_plus_50_per_dark_group", "first_batch_full_board_shield", "combo_shield_40_plus", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R10",
+          "enemies": [
+            {
+              "enemy_id": 11323,
+              "hp": 520000000000000,
+              "def": 680000000,
+              "cd": 1,
+              "mechanics": ["t_shape_shield_3_groups", "anti_first_batch_water_counter_100", "law_of_water", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R11-1",
+          "enemies": [
+            {
+              "enemy_id": 11347,
+              "en_name": "Spirit of Origin - Mio Takamiya",
+              "hp": 710000000000000,
+              "def": 2000000000,
+              "cd": 1,
+              "mechanics": ["clear_effects_and_reset_cd", "first_batch_same_type_5c", "heart_undissolvable", "combo_shield_40_plus", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R11-2",
+          "enemies": [
+            {
+              "enemy_id": 11347,
+              "en_name": "Spirit of Origin - Mio Takamiya",
+              "hp": 850000000000000,
+              "def": 2000000000,
+              "cd": 1,
+              "mechanics": ["lithic_barricade_3x6_5_rounds", "subsequent_batch_4_plus_combo", "law_of_water", "skill_cost_penalty_99"]
+            }
+          ]
+        },
+        {
+          "wave_id": "R11-3",
+          "enemies": [
+            {
+              "enemy_id": 11347,
+              "en_name": "Spirit of Origin - Mio Takamiya",
+              "hp": 900000000000000,
+              "def": 2000000000,
+              "cd": 1,
+              "mechanics": ["clear_effects_and_reset_cd", "preemptive_ice_strike_700", "hp_deduction_90", "skill_cost_penalty_99"]
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
