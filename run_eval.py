@@ -21,7 +21,13 @@ Execution modes:
   3. --mode grade --input <results.json>
        Deterministically grades saved model outputs via verifier/mechanics.py +
        verifier/grader.py and outputs a side-by-side comparison scoreboard.
-  4. --mode export-prompts
+  4. --mode claude-cli
+       Runs each (model, effort, task) via headless Claude Code (`claude -p`) with only
+       web tools available. Uses your existing `claude` login/quota. See claude_runner.py.
+  5. --mode extract --input <raw.json>
+       Transcribes raw free-text answers into the structured schema --mode grade reads,
+       using one fixed model (--extractor) for every answer.
+  6. --mode export-prompts
        Prints the exact hint-free blind evaluation prompts for each task.
 """
 
@@ -41,6 +47,7 @@ from typing import Any
 BASE_DIR = Path(__file__).resolve().parent
 sys.path.insert(0, str(BASE_DIR))
 
+from claude_runner import extract_structured, run_via_claude_cli
 from verifier.grader import TaskGrade, grade_candidate, load_benchmark
 
 DEFAULT_MATRIX = [
@@ -352,8 +359,8 @@ async def run_via_antigravity_sdk(matrix: list[str], output_path: Path) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="ToS-SearchReason-Mini Eval Runner & Grader")
-    parser.add_argument("--mode", choices=["grade", "agy-cli", "sdk", "export-prompts"], required=True)
-    parser.add_argument("--input", type=Path, help="Path to raw/structured results JSON (for --mode grade)")
+    parser.add_argument("--mode", choices=["grade", "agy-cli", "sdk", "claude-cli", "extract", "export-prompts"], required=True)
+    parser.add_argument("--input", type=Path, help="Path to raw/structured results JSON (for --mode grade / extract)")
     parser.add_argument("--report", type=Path, help="Optional Markdown report output path")
     parser.add_argument(
         "--matrix",
@@ -362,7 +369,9 @@ def main() -> None:
         help="Comma-separated model:effort entries (default: gemini-4-neon:medium,gemini-4-neon:high,gemini-4-neon:xhigh,gemini-helium:high)",
     )
     parser.add_argument("--output", type=Path, default=BASE_DIR / "results" / "matrix_run.json")
-    parser.add_argument("--timeout", type=int, default=300, help="Per-task timeout in seconds for --mode agy-cli")
+    parser.add_argument("--timeout", type=int, default=300, help="Per-task timeout in seconds for the CLI modes")
+    parser.add_argument("--jobs", type=int, default=4, help="Parallel runs for --mode claude-cli / extract")
+    parser.add_argument("--extractor", default="claude-opus-5-6:medium", help="model:effort used by --mode extract")
     args = parser.parse_args()
 
     matrix = [m.strip() for m in args.matrix.split(",") if m.strip()]
@@ -379,6 +388,12 @@ def main() -> None:
         grade_results_file(args.input, args.report)
     elif args.mode == "agy-cli":
         run_via_agy_cli(matrix, args.output, timeout_sec=args.timeout)
+    elif args.mode == "claude-cli":
+        run_via_claude_cli([parse_matrix_entry(m) for m in matrix], build_blind_prompt, args.output, args.timeout, args.jobs)
+    elif args.mode == "extract":
+        if not args.input:
+            raise SystemExit("--input is required for --mode extract")
+        extract_structured(args.input, args.output, parse_matrix_entry(args.extractor), args.timeout, args.jobs)
     elif args.mode == "sdk":
         asyncio.run(run_via_antigravity_sdk(matrix, args.output))
 
